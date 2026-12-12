@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60-Day Digital Marketing Intern Roadmap</title>
+<meta name="description" content="A beginner-friendly 60-day digital marketing internship training roadmap. Visual week-by-week schedule covering SEO, content, social media, email, paid ads, analytics, and AI tools. Designed for startup founders training new interns.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --accent: #7c5cfc;
+    --accent2: #fc5c7d;
+    --accent3: #5cf0cc;
+    --accent4: #fcb75c;
+    --accent5: #5ca8fc;
+    --green: #4ade80;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── SITE NAV ── */
+  .site-nav {
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .site-nav .brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .site-nav .brand span { color: var(--accent3); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-link {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    transition: all .15s;
+  }
+  .nav-link:hover { color: var(--text); background: var(--surface2); }
+  .nav-link.active { color: #fff; background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a1428 100%);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(124,92,252,0.15);
+    border: 1px solid rgba(124,92,252,0.4);
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #5cf0cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .stat-pill span { color: var(--accent3); }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .hero-cta:hover { opacity: .85; }
+
+  /* ── FOUNDER NOTE ── */
+  .founder-note {
+    background: linear-gradient(135deg, rgba(124,92,252,0.1), rgba(92,240,204,0.05));
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: left;
+    position: relative;
+  }
+  .founder-note::before {
+    content: '"';
+    font-size: 80px;
+    color: rgba(124,92,252,0.2);
+    position: absolute;
+    top: -10px; left: 20px;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .founder-note p {
+    font-size: 15px;
+    color: #c8c8e0;
+    line-height: 1.8;
+    padding-left: 24px;
+  }
+  .founder-sig {
+    margin-top: 12px;
+    padding-left: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ── DAILY RHYTHM ── */
+  .rhythm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .rhythm-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .rhythm-card .time {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--accent3);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .rhythm-card .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .rhythm-card p { font-size: 13px; color: #aaa8c8; }
+
+  /* ── WEEK CARDS ── */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .week-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .week-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .week-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .week-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .week-days {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-top: 2px;
+  }
+  .week-body { padding: 16px 24px 20px; }
+  .week-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .week-topics { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .week-topics li {
+    font-size: 13px;
+    color: #c0bedd;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .week-topics li::before { content: '→'; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+  .week-deliverable {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .week-deliverable strong { color: var(--accent4); }
+
+  .w1 .week-header { background: linear-gradient(135deg, rgba(252,91,125,0.08), transparent); }
+  .w1 .week-tag { background: rgba(252,91,125,0.12); color: #fc8fa8; border: 1px solid rgba(252,91,125,0.25); }
+  .w2 .week-header { background: linear-gradient(135deg, rgba(252,183,92,0.08), transparent); }
+  .w2 .week-tag { background: rgba(252,183,92,0.12); color: #fcd08a; border: 1px solid rgba(252,183,92,0.25); }
+  .w3 .week-header { background: linear-gradient(135deg, rgba(92,240,204,0.08), transparent); }
+  .w3 .week-tag { background: rgba(92,240,204,0.12); color: #80f0d8; border: 1px solid rgba(92,240,204,0.25); }
+  .w4 .week-header { background: linear-gradient(135deg, rgba(124,92,252,0.08), transparent); }
+  .w4 .week-tag { background: rgba(124,92,252,0.12); color: #a78bfa; border: 1px solid rgba(124,92,252,0.25); }
+  .w5 .week-header { background: linear-gradient(135deg, rgba(92,168,252,0.08), transparent); }
+  .w5 .week-tag { background: rgba(92,168,252,0.12); color: #80c0fc; border: 1px solid rgba(92,168,252,0.25); }
+  .w6 .week-header { background: linear-gradient(135deg, rgba(78,222,128,0.08), transparent); }
+  .w6 .week-tag { background: rgba(78,222,128,0.12); color: #80e8a8; border: 1px solid rgba(78,222,128,0.25); }
+  .w7 .week-header { background: linear-gradient(135deg, rgba(252,91,125,0.08), transparent); }
+  .w7 .week-tag { background: rgba(252,91,125,0.12); color: #fc8fa8; border: 1px solid rgba(252,91,125,0.25); }
+  .w8 .week-header { background: linear-gradient(135deg, rgba(252,183,92,0.08), transparent); }
+  .w8 .week-tag { background: rgba(252,183,92,0.12); color: #fcd08a; border: 1px solid rgba(252,183,92,0.25); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-section { margin-bottom: 56px; }
+  .module-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .module-label { font-size: 13px; color: var(--text); min-width: 200px; }
+  .module-label span { color: var(--muted); font-size: 11px; }
+  .bar-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 100px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent3)); }
+  .bar-pct { font-size: 12px; color: var(--muted); min-width: 36px; text-align: right; }
+
+  /* ── GRADING ── */
+  .grading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+  .grade-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .grade-pct { font-size: 22px; font-weight: 900; line-height: 1; white-space: nowrap; }
+  .grade-info .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .grade-info .sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── TOOLS ── */
+  .tools-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .tool-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tool-chip .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── RULES ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+  .rule-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .rule-num { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .rule-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .rule-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(124,92,252,0.15), rgba(92,240,204,0.08));
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .cta-box h2 { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+  .cta-box p { font-size: 15px; color: var(--muted); margin-bottom: 24px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+  .cta-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cta-step .n {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .track-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .track-badge { padding: 10px 24px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+  .track-a { background: rgba(124,92,252,0.2); border: 1px solid rgba(124,92,252,0.4); color: #a78bfa; }
+  .track-b { background: rgba(92,240,204,0.1); border: 1px solid rgba(92,240,204,0.3); color: #5cf0cc; }
+  .cta-day-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .cta-day-link:hover { opacity: .85; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 36px; }
+    .founder-note { padding: 24px 20px; }
+    .module-label { min-width: 140px; font-size: 12px; }
+    .nav-links .nav-link { padding: 6px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SITE NAV ── -->
+<nav class="site-nav">
+  <a class="brand" href="index.html">DMI <span>Roadmap</span></a>
+  <div class="nav-links">
+    <a class="nav-link active" href="index.html">Overview</a>
+    <a class="nav-link" href="days.html">Day-by-Day Tasks</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="badge">🚀 Startup Founder's Playbook</div>
+  <h1>60-Day Digital Marketing<br>Intern Roadmap</h1>
+  <p>Turn a complete beginner into an agency-ready marketer. Zero fluff. All practical. Real results.</p>
+  <div class="stats-row">
+    <div class="stat-pill"><span>60</span> Days</div>
+    <div class="stat-pill"><span>208</span> Hours of Training</div>
+    <div class="stat-pill"><span>10</span> Modules</div>
+    <div class="stat-pill"><span>16</span> Portfolio Deliverables</div>
+    <div class="stat-pill"><span>4+</span> Certifications</div>
+  </div>
+  <a class="hero-cta" href="days.html">See All 60 Daily Tasks →</a>
+</div>
+
+<!-- ── MAIN CONTAINER ── -->
+<div class="container">
+
+  <!-- ── FOUNDER NOTE ── -->
+  <div class="founder-note">
+    <p>I built this because I was tired of training interns who could talk about marketing but couldn't do it. No more theory dumps. No more "complete this course and you're ready." Each day here has a real task, a real output, and a real outcome. If they can't show me the work, it didn't happen. By Day 60, your intern should be able to audit a client's entire digital presence, run an SEO campaign, and explain the data — not just describe what marketing is.</p>
+    <div class="founder-sig">— Your roadmap to stop training and start shipping, together.</div>
+  </div>
+
+  <!-- ── DAILY RHYTHM ── -->
+  <div class="section-title"><div class="dot"></div> Every Single Day — 4 Hours</div>
+  <div class="rhythm-grid">
+    <div class="rhythm-card">
+      <span class="time">45m</span>
+      <span class="label">Learn the Concept</span>
+      <p>Read, watch, understand — the "why" behind the task</p>
+    </div>
+    <div class="rhythm-card">
+      <span class="time">30m</span>
+      <span class="label">Guided Research</span>
+      <p>Study real brand examples and industry benchmarks</p>
+    </div>
+    <div class="rhythm-card">
+      <span class="time" style="color:var(--accent2)">120m</span>
+      <span class="label">Real Project Work</span>
+      <p>Execute on a live project — client or own brand</p>
+    </div>
+    <div class="rhythm-card">
+      <span class="time">30m</span>
+      <span class="label">Review & Analytics</span>
+      <p>Check the numbers, spot errors, improve output</p>
+    </div>
+    <div class="rhythm-card">
+      <span class="time">15m</span>
+      <span class="label">Log & Assessment</span>
+      <p>Write a daily log. Answer 5 knowledge check questions</p>
+    </div>
+  </div>
+
+  <!-- ── 8 WEEKS ── -->
+  <div class="section-title"><div class="dot" style="background:var(--accent2)"></div> Week-by-Week Training Plan</div>
+  <div class="weeks-grid">
+
+    <div class="week-card w1">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 1</div>
+          <div class="week-title">🏗️ Build the Foundation</div>
+        </div>
+        <div class="week-days">Days 1–6</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 1 — Fundamentals</div>
+        <ul class="week-topics">
+          <li>What is digital marketing? (and what it's not)</li>
+          <li>Paid, Owned &amp; Earned media — the POEM model</li>
+          <li>Build a real customer persona with data</li>
+          <li>Competitor research &amp; SWOT analysis</li>
+          <li>Indian marketing laws: DPDP Act, ASCI, CCPA</li>
+          <li>Set SMART goals — not vanity metrics</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> Project Charter + Competitor SWOT + 2 Buyer Personas + 30-Day Content Calendar
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w2">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 2</div>
+          <div class="week-title">✍️ Create Content That Works</div>
+        </div>
+        <div class="week-days">Days 7–13</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 2 — Content &amp; Copy</div>
+        <ul class="week-topics">
+          <li>Build a content strategy with pillars</li>
+          <li>Write headlines that actually get clicks</li>
+          <li>AIDA &amp; PAS — the copywriting frameworks</li>
+          <li>Write 5 real SEO blog articles</li>
+          <li>Script Instagram Reels &amp; YouTube Shorts</li>
+          <li>Launch a basic landing page</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> Live landing page + 5 published articles + 4 video scripts + 1 Reel pilot
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w3">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 3</div>
+          <div class="week-title">🔍 Get Found on Google</div>
+        </div>
+        <div class="week-days">Days 14–20</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 3 — SEO</div>
+        <ul class="week-topics">
+          <li>How Google crawls, indexes, and ranks pages</li>
+          <li>Keyword research — 30+ keywords mapped by intent</li>
+          <li>On-page SEO: titles, meta, headings, structure</li>
+          <li>Technical SEO: speed, mobile, Core Web Vitals</li>
+          <li>Local SEO: Google Business Profile optimisation</li>
+          <li>Use Screaming Frog + Google Search Console</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> GSC setup + 35+ keyword map + full Screaming Frog + CWV audit report
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w4">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 4</div>
+          <div class="week-title">🤖 Get Found in AI Search</div>
+        </div>
+        <div class="week-days">Days 21–27</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 4 — GEO &amp; AEO</div>
+        <ul class="week-topics">
+          <li>How AI tools like ChatGPT &amp; Perplexity find you</li>
+          <li>Google AI Overviews — what gets cited and why</li>
+          <li>Write answer-first content (BLUF format)</li>
+          <li>Build topical authority and entity recognition</li>
+          <li>Run a 40-prompt AI citation benchmark audit</li>
+          <li>Off-page SEO: earn backlinks the right way</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> Complete SEO audit + 40-prompt AI baseline report + 2 GEO content assets
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w5">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 5</div>
+          <div class="week-title">📱 Grow on Social Media</div>
+        </div>
+        <div class="week-days">Days 28–34</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 5 — Social Media</div>
+        <ul class="week-topics">
+          <li>Instagram Reels strategy + Trial Reels experiments</li>
+          <li>YouTube: watch time, Shorts &amp; SEO discovery</li>
+          <li>LinkedIn: interest graph + thought leadership</li>
+          <li>Community management &amp; social listening</li>
+          <li>Influencer &amp; UGC briefs — ASCI compliant</li>
+          <li>Measure saves, shares &amp; retention — not likes</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> HubSpot cert #1 + live social profiles + 30-day calendar + published posts
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w6">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 6</div>
+          <div class="week-title">📧 Build an Email Machine</div>
+        </div>
+        <div class="week-days">Days 35–41</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Modules 6 &amp; 8 — Email + CRO</div>
+        <ul class="week-topics">
+          <li>Create a lead magnet people actually want</li>
+          <li>Build an opt-in funnel with DPDP consent</li>
+          <li>Write a 3-email welcome sequence</li>
+          <li>Set up Brevo or HubSpot Free CRM</li>
+          <li>CRO: use Hotjar/Clarity to find page problems</li>
+          <li>A/B testing basics — forms, headlines, CTAs</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> PDF lead magnet + opt-in funnel + 3-email welcome flow + Clarity CRO audit
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w7">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 7</div>
+          <div class="week-title">💰 Run (Simulated) Paid Ads</div>
+        </div>
+        <div class="week-days">Days 42–48</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Module 7 — Paid Ads</div>
+        <ul class="week-topics">
+          <li>Google Ads: search, display, keywords, match types</li>
+          <li>Meta Ads: audiences, creatives, pixel + CAPI</li>
+          <li>Understand ROAS, CPA, CPC, CTR maths</li>
+          <li>Build real ad drafts (₹0 simulated spend)</li>
+          <li>Google Tag Manager — events &amp; tracking</li>
+          <li>UTM governance: never lose attribution again</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> Google Ads cert #3 + ad drafts + GTM preview + master UTM tracker
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card w8">
+      <div class="week-header">
+        <div>
+          <div class="week-num">Week 8</div>
+          <div class="week-title">📊 Data, AI &amp; Final Pitch</div>
+        </div>
+        <div class="week-days">Days 49–60</div>
+      </div>
+      <div class="week-body">
+        <div class="week-tag">Modules 9–10 + Capstone</div>
+        <ul class="week-topics">
+          <li>GA4: funnels, cohorts, explorations</li>
+          <li>Looker Studio: build a live client dashboard</li>
+          <li>AI tools &amp; prompt engineering for marketing</li>
+          <li>Automation with Make / Zapier / n8n</li>
+          <li>Day 55 AI citation re-audit (compare vs. Day 26)</li>
+          <li>Build 16 portfolio deliverables + 90-day roadmap</li>
+        </ul>
+        <div class="week-deliverable">
+          <strong>Checkpoint:</strong> GA4 cert #4 + Looker dashboard + prompt library + live agency pitch
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── SKILL PROGRESS ── -->
+  <div class="section-title"><div class="dot" style="background:var(--accent3)"></div> Skills Unlocked by Day 60</div>
+  <div class="progress-section">
+    <div class="module-row">
+      <div class="module-label">Content Writing &amp; Copywriting <span>(Module 2)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#fc5c7d,#fcb75c)"></div></div>
+      <div class="bar-pct">Advanced</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">SEO (On-Page + Technical) <span>(Module 3)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#5cf0cc,#5ca8fc)"></div></div>
+      <div class="bar-pct">Advanced</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">AI Search Optimisation (GEO) <span>(Module 4)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#7c5cfc,#5cf0cc)"></div></div>
+      <div class="bar-pct">Strong</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">Social Media Marketing <span>(Module 5)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#fc5c7d,#7c5cfc)"></div></div>
+      <div class="bar-pct">Strong</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">Email Marketing &amp; CRM <span>(Module 6)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#4ade80,#5ca8fc)"></div></div>
+      <div class="bar-pct">Strong</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">Paid Advertising (Google + Meta) <span>(Module 7)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:70%;background:linear-gradient(90deg,#fcb75c,#fc5c7d)"></div></div>
+      <div class="bar-pct">Solid</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">Analytics (GA4 + Looker Studio) <span>(Module 9)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:82%;background:linear-gradient(90deg,#7c5cfc,#fc5c7d)"></div></div>
+      <div class="bar-pct">Strong</div>
+    </div>
+    <div class="module-row">
+      <div class="module-label">AI Tools &amp; Automation <span>(Module 10)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:75%;background:linear-gradient(90deg,#5cf0cc,#7c5cfc)"></div></div>
+      <div class="bar-pct">Solid</div>
+    </div>
+  </div>
+
+  <!-- ── GRADING ── -->
+  <div class="section-title"><div class="dot" style="background:var(--accent4)"></div> How We Grade — No Fluff Allowed</div>
+  <div class="grading-grid">
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#5ca8fc">35%</div>
+      <div class="grade-info">
+        <div class="title">Practical Execution</div>
+        <div class="sub">Live pages, real audits, published work, screenshots, CSVs. If you can't show it, it didn't happen.</div>
+      </div>
+    </div>
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#7c5cfc">15%</div>
+      <div class="grade-info">
+        <div class="title">Concept Understanding</div>
+        <div class="sub">5 daily questions + 15-question weekly tech exam. Concepts must be explained, not just named.</div>
+      </div>
+    </div>
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#5cf0cc">15%</div>
+      <div class="grade-info">
+        <div class="title">Campaign Strategy</div>
+        <div class="sub">Personas, SWOT, keyword maps, content calendars, ad blueprints — all evidence-backed.</div>
+      </div>
+    </div>
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#fc5c7d">15%</div>
+      <div class="grade-info">
+        <div class="title">Analytics &amp; Optimization</div>
+        <div class="sub">GA4 explorations, Looker dashboards, GEO delta report, CRO hypotheses with real data.</div>
+      </div>
+    </div>
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#fcb75c">10%</div>
+      <div class="grade-info">
+        <div class="title">Documentation</div>
+        <div class="sub">Clean daily logs, source citations, honest separation of live vs. simulated work.</div>
+      </div>
+    </div>
+    <div class="grade-card">
+      <div class="grade-pct" style="color:#4ade80">10%</div>
+      <div class="grade-info">
+        <div class="title">Professionalism</div>
+        <div class="sub">Shows up 4 hrs/day, fact-checks AI outputs, never fakes reviews or scrapes emails.</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:-40px;margin-bottom:56px;text-align:center;">
+    🎓 Graduation requires <strong style="color:var(--text)">≥75% overall</strong> AND <strong style="color:var(--text)">≥70% in Practical Execution</strong>
+  </p>
+
+  <!-- ── TOOLS ── -->
+  <div class="section-title"><div class="dot" style="background:var(--accent5)"></div> Tools They'll Learn (All Free Tiers Available)</div>
+  <div class="tools-flex">
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Google Search Console</div>
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Google Analytics 4</div>
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Google Tag Manager</div>
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Google Ads (Drafts)</div>
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Looker Studio</div>
+    <div class="tool-chip"><div class="dot" style="background:#4ade80"></div>Google Business Profile</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Screaming Frog (Free)</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Ahrefs Webmaster Tools</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Semrush (Free Tier)</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Brevo / HubSpot Free</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Canva Free</div>
+    <div class="tool-chip"><div class="dot" style="background:#fcb75c"></div>Hotjar / Clarity</div>
+    <div class="tool-chip"><div class="dot" style="background:#7c5cfc"></div>Meta Ads Manager</div>
+    <div class="tool-chip"><div class="dot" style="background:#7c5cfc"></div>ChatGPT / Claude</div>
+    <div class="tool-chip"><div class="dot" style="background:#7c5cfc"></div>Perplexity AI</div>
+    <div class="tool-chip"><div class="dot" style="background:#7c5cfc"></div>Make / Zapier / n8n</div>
+    <div class="tool-chip"><div class="dot" style="background:#fc5c7d"></div>Bing Webmaster Tools</div>
+    <div class="tool-chip"><div class="dot" style="background:#fc5c7d"></div>PageSpeed Insights</div>
+    <div class="tool-chip"><div class="dot" style="background:#fc5c7d"></div>Schema.org / JSON-LD</div>
+    <div class="tool-chip"><div class="dot" style="background:#fc5c7d"></div>Google Docs / Sheets</div>
+  </div>
+
+  <!-- ── NON-NEGOTIABLE RULES ── -->
+  <div class="section-title"><div class="dot" style="background:var(--accent2)"></div> Non-Negotiable Rules (Day 1 Briefing)</div>
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">Rule 01</div>
+      <div class="rule-title">Work on a Real Project</div>
+      <div class="rule-body">Either get written permission from a real local business (Track A) or build your own brand with a real domain (Track B). No fake projects.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Rule 02</div>
+      <div class="rule-title">Zero Fake Reviews or Spam</div>
+      <div class="rule-body">No fake Google reviews, no scraped email lists, no unauthorised account access. Ever. This protects the brand, the client, and the law.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Rule 03</div>
+      <div class="rule-title">AI is a Tool, Not the Answer</div>
+      <div class="rule-body">AI can help draft and research. But every AI output must be human fact-checked before it goes live. AI hallucinations = real client damage.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Rule 04</div>
+      <div class="rule-title">Show Your Work</div>
+      <div class="rule-body">No screenshots = it didn't happen. Every deliverable needs live URLs, CSVs, Screaming Frog exports, or mentor-approved proof.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Rule 05</div>
+      <div class="rule-title">₹0 Unauthorized Spend</div>
+      <div class="rule-body">Paid ads are simulated on paper until a budget is explicitly approved. Never spend a client's money or your own without written sign-off.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Rule 06</div>
+      <div class="rule-title">Write the Daily Log</div>
+      <div class="rule-body">15 minutes every day. What you did, what broke, how you fixed it. This builds the professional habit of accountability that clients pay for.</div>
+    </div>
+  </div>
+
+  <!-- ── START CTA ── -->
+  <div class="cta-box">
+    <h2>Ready? Here's How to Start Day 1</h2>
+    <p>Three simple steps before the intern opens their laptop on the first morning.</p>
+    <div class="cta-steps">
+      <div class="cta-step"><div class="n">1</div> Pick a Project Track</div>
+      <div class="cta-step"><div class="n">2</div> Create the Folder System</div>
+      <div class="cta-step"><div class="n">3</div> Write the Project Charter</div>
+    </div>
+    <div class="track-badges">
+      <div class="track-badge track-a">📋 Track A — Client Project<br><small style="font-weight:400;font-size:12px">Get written permission from a local business</small></div>
+      <div class="track-badge track-b">🚀 Track B — Own Brand<br><small style="font-weight:400;font-size:12px">Launch your own micro-brand with a real domain</small></div>
+    </div>
+    <a class="cta-day-link" href="days.html">View All 60 Daily Tasks →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

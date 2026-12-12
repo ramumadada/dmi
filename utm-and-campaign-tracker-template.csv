@@ -1,0 +1,2 @@
+link_id,campaign_name,channel,destination_url,utm_source,utm_medium,utm_campaign,utm_content,utm_term,full_tagged_url,created_date,ga4_verified_y_n
+"UTM-01","Lead Magnet Launch","Instagram Bio","https://example.com/guide-optin","instagram","social","q1_lead_magnet","bio_link","","https://example.com/guide-optin?utm_source=instagram&utm_medium=social&utm_campaign=q1_lead_magnet&utm_content=bio_link","YYYY-MM-DD","Y"

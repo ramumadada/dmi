@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60-Day Tasks — Digital Marketing Intern Roadmap</title>
+<meta name="description" content="Complete day-by-day task list for a 60-day digital marketing internship. Every day has a task title, learning objective, practical tasks, tools to use, and deliverable. Covers SEO, content, social media, email, paid ads, analytics, AI tools, and capstone.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c26;--border:#2a2a3a;
+  --text:#e8e8f0;--muted:#8888aa;
+  --c1:#fc5c7d;--c2:#fcb75c;--c3:#5cf0cc;--c4:#7c5cfc;--c5:#5ca8fc;--c6:#4ade80;--c7:#f472b6;--c8:#fb923c;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* SITE NAV */
+.site-nav{
+  background:rgba(10,10,15,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:52px;
+  position:sticky;
+  top:0;
+  z-index:200;
+}
+.site-nav .brand{font-size:13px;font-weight:700;color:var(--text);text-decoration:none}
+.site-nav .brand span{color:var(--c3)}
+.nav-links{display:flex;gap:4px}
+.nav-link{font-size:13px;font-weight:600;padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--muted);transition:all .15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:#fff;background:var(--c4)}
+
+/* HEADER */
+.hero{padding:48px 24px 36px;text-align:center;background:linear-gradient(135deg,#0a0a0f,#1a0a2e 50%,#0a1428)}
+.badge{display:inline-block;background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.4);color:#a78bfa;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+.hero h1{font-size:clamp(22px,4vw,40px);font-weight:900;background:linear-gradient(135deg,#fff,#a78bfa 50%,#5cf0cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+.hero p{font-size:15px;color:var(--muted);max-width:560px;margin:0 auto 20px}
+.meta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:4px}
+.meta-pill{background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:5px 14px;font-size:13px;font-weight:600}
+.meta-pill span{color:var(--c3)}
+
+/* FILTER BAR */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 24px;background:rgba(10,10,15,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.filter-btn{padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.filter-btn.active{color:#fff;border-color:transparent}
+.filter-btn[data-week="all"].active{background:var(--c4)}
+.filter-btn[data-week="1"].active{background:var(--c1)}
+.filter-btn[data-week="2"].active{background:var(--c2)}
+.filter-btn[data-week="3"].active{background:var(--c3);color:#000}
+.filter-btn[data-week="4"].active{background:var(--c4)}
+.filter-btn[data-week="5"].active{background:var(--c5)}
+.filter-btn[data-week="6"].active{background:var(--c6);color:#000}
+.filter-btn[data-week="7"].active{background:var(--c7)}
+.filter-btn[data-week="8"].active{background:var(--c8)}
+
+/* CONTAINER */
+.container{max-width:900px;margin:0 auto;padding:32px 24px 80px}
+
+/* WEEK LABEL */
+.week-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin:32px 0 16px;display:inline-block}
+
+/* DAY CARD */
+.day-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:box-shadow .2s}
+.day-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.day-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.day-num{font-size:11px;font-weight:800;min-width:52px;padding:4px 10px;border-radius:6px;text-align:center;flex-shrink:0}
+.day-title{font-size:14px;font-weight:700;flex:1;color:var(--text)}
+.day-module{font-size:11px;color:var(--muted);margin-top:2px}
+.day-toggle{color:var(--muted);font-size:18px;transition:transform .2s;flex-shrink:0}
+.day-card.open .day-toggle{transform:rotate(180deg)}
+
+/* REST DAY */
+.rest-card .day-header{opacity:.6}
+.rest-label{font-size:11px;background:rgba(136,136,170,.1);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:100px;flex-shrink:0}
+
+/* BODY */
+.day-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.day-card.open .day-body{display:block}
+.section-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.objective{font-size:13px;color:#c0bedd;line-height:1.7;padding:10px 14px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--c4)}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.task-list li{font-size:13px;color:#c0bedd;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.task-list li::before{content:'→';color:var(--muted);flex-shrink:0;margin-top:1px}
+.tools-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tool-tag{background:rgba(92,240,204,.08);border:1px solid rgba(92,240,204,.2);color:#80f0d8;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px}
+.deliver-box{background:var(--surface2);border-radius:8px;padding:10px 14px;margin-top:4px}
+.deliver-box p{font-size:13px;color:#c0bedd;line-height:1.6}
+.deliver-box strong{color:var(--c2)}
+
+/* TIME ROW */
+.time-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.time-chip{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;background:var(--surface2);border:1px solid var(--border)}
+.time-chip span{color:var(--c3);margin-right:4px}
+
+@media(max-width:600px){
+  .day-title{font-size:13px}
+  .filter-btn{font-size:11px;padding:5px 10px}
+  .nav-links .nav-link{padding:6px 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- SITE NAV -->
+<nav class="site-nav">
+  <a class="brand" href="index.html">DMI <span>Roadmap</span></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Overview</a>
+    <a class="nav-link active" href="days.html">Day-by-Day Tasks</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">📋 Complete Day-by-Day Plan</div>
+  <h1>All 60 Days — Every Task, Every Tool</h1>
+  <p>Click any day to see exactly what to learn, what to build, what tools to use, and what to submit.</p>
+  <div class="meta-row">
+    <div class="meta-pill"><span>52</span> Active Training Days</div>
+    <div class="meta-pill"><span>8</span> Rest/Catch-Up Days</div>
+    <div class="meta-pill"><span>4 hrs</span> Per Day</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-week="all">All Weeks</button>
+  <button class="filter-btn" data-week="1">Week 1</button>
+  <button class="filter-btn" data-week="2">Week 2</button>
+  <button class="filter-btn" data-week="3">Week 3</button>
+  <button class="filter-btn" data-week="4">Week 4</button>
+  <button class="filter-btn" data-week="5">Week 5</button>
+  <button class="filter-btn" data-week="6">Week 6</button>
+  <button class="filter-btn" data-week="7">Week 7</button>
+  <button class="filter-btn" data-week="8">Week 8</button>
+</div>
+
+<div class="container" id="main"></div>
+
+<script>
+const DAYS = [
+  {d:1,w:1,title:"Agency Onboarding, Compliance & Project Selection",mod:"Module 1 — Fundamentals",
+   obj:"Understand Indian marketing laws (DPDP Act, ASCI, CCPA) and lock in your real project.",
+   tasks:["Pick Track A (client with written permission) or Track B (own brand with real domain)","Create folder system: 01-Strategy, 02-Content, 03-SEO-GEO, 04-Social, 05-Email-CRM, 06-Paid-Sim, 07-Analytics, 08-Reports","Draft a 1-page Project Charter with business offer, location focus, and DPDP/ASCI rules"],
+   tools:["Google Docs","Google Drive","Google Sheets"],
+   time:["45m Learn","30m Research","120m Project Work","30m Review","15m Log"],
+   deliver:"Project Charter + Compliance Checklist + organized folder system"},
+  {d:2,w:1,title:"Digital Marketing Ecosystem, POEM Media & Funnel",mod:"Module 1 — Fundamentals",
+   obj:"Map how Paid, Owned, and Earned media work across the full 4-stage marketing funnel.",
+   tasks:["Audit the business's current digital footprint (website, social, email, reviews)","Build a Channel-to-Funnel Matrix mapping Instagram, YouTube, Email, Google Search to funnel stages","Identify top 3 funnel leaks or missing stages"],
+   tools:["Google Sheets","Canva Free","FigJam (optional)"],
+   time:["45m Learn","30m Research","120m Matrix Build","30m Verify","15m Log"],
+   deliver:"Channel-to-Funnel Matrix + Current Digital Footprint Audit"},
+  {d:3,w:1,title:"Market Research, Competitor Analysis & SWOT",mod:"Module 1 — Fundamentals",
+   obj:"Do real competitor research using Google Trends, reviews, and search data — no guessing.",
+   tasks:["Check Google Trends India for 3–5 core category terms","Pick 3 direct competitors + 1 aspirational brand and audit each across web, pricing, reviews, social","Build a Competitor Matrix and a 4-quadrant evidence-backed SWOT"],
+   tools:["Google Trends","Google Maps / Reviews","Semrush Free (≤10/day)","Google Sheets"],
+   time:["45m Learn","30m Research","120m Competitor Audit","30m Verify","15m Log"],
+   deliver:"4-Competitor Benchmarking Sheet + Evidence-Backed SWOT"},
+  {d:4,w:1,title:"Buyer Personas, STP Framework & Customer Journey",mod:"Module 1 — Fundamentals",
+   obj:"Build data-backed buyer personas from real customer reviews, Reddit, Quora — not guesswork.",
+   tasks:["Collect 20+ real customer quotes from Google Reviews, Reddit India, Quora","Build 2 Buyer Personas (Primary & Secondary) with goals, objections, search behavior","Map the 5-stage Customer Journey: Trigger → Research → Evaluation → Purchase → Retention"],
+   tools:["Google Search (site:reddit.com)","Canva Free","Google Docs"],
+   time:["45m Learn","30m Mine reviews","120m Build personas + journey","30m Edit","15m Log"],
+   deliver:"2 Buyer Personas + Customer Journey Map + 20-Quote VoC Log"},
+  {d:5,w:1,title:"Positioning, USP, SMART Goals & CAC/LTV Math",mod:"Module 1 — Fundamentals",
+   obj:"Write a sharp positioning statement and model the unit economics behind the marketing goals.",
+   tasks:["Draft the Positioning Statement, Value Proposition, and 3-bullet USP","Set 3 SMART Marketing Objectives for the 60-day internship","Build a CAC & LTV Calculator in Google Sheets with real product prices and margins"],
+   tools:["Google Docs","Google Sheets"],
+   time:["45m Learn","30m Sample calc walkthrough","120m Write + build","30m Stress-test","15m Review"],
+   deliver:"Brand Strategy Brief (Positioning + USP + SMART Goals) + CAC/LTV Calculator Sheet"},
+  {d:6,w:1,title:"Content Strategy, Content Pillars & 30-Day Editorial Calendar",mod:"Module 2 — Content",
+   obj:"Design 4 content pillars mapped to persona pain points and build a 30-day publishing plan.",
+   tasks:["Define 4 Content Pillars tied to Buyer Persona pain points and funnel stages","Build a 30-Day Content Calendar covering blog, LinkedIn, Instagram, YouTube Shorts, and email","Assign clear business CTAs to every MOFU/BOFU calendar entry"],
+   tools:["Google Sheets","Notion / Trello (optional)"],
+   time:["45m Learn","30m Review examples","120m Build calendar","30m Audit balance","15m Reflect"],
+   deliver:"Content Strategy One-Pager + 30-Day Editorial Calendar (20+ slots)"},
+  {d:7,w:1,rest:true,title:"Rest & Catch-Up Day (Week 1)",mod:"",obj:"Mandatory rest day. Optional: finish any incomplete Day 1–6 docs before Week 2 starts.",tasks:[],tools:[],time:[],deliver:""},
+  {d:8,w:2,title:"Persuasive Copywriting, Headlines, Hooks & CTAs",mod:"Module 2 — Content & Copy",
+   obj:"Apply AIDA and PAS frameworks to write scroll-stopping headlines, stories, and CTAs.",
+   tasks:["Write 15 headline variations (5 curiosity, 5 benefit-driven, 5 data/proof-led)","Draft 3 brand stories using PAS/AIDA (Founder story, Customer Transformation, Problem-Agitation)","Build a CTA Bank with 10 tailored CTAs — TOFU low-friction vs. BOFU high-intent"],
+   tools:["Google Docs","CoSchedule Headline Analyzer (free web)"],
+   time:["45m Learn AIDA/PAS","30m Dissect 5 Indian landing pages","120m Write all copy","30m Edit ruthlessly","15m Log winners"],
+   deliver:"Brand Copywriting Playbook (15 Headlines + 3 Stories + 10 CTAs)"},
+  {d:9,w:2,title:"Website Foundations, Landing Page & Live Asset Build",mod:"Module 8 + Module 2",
+   obj:"Understand domains, DNS, HTTPS, and publish the project's main conversion landing page.",
+   tasks:["Configure the live web asset (Track A: client CMS; Track B: WordPress.com / Carrd / Netlify)","Write full landing page copy: Hero, Problem, Solution, Proof, FAQ, Final CTA","Publish mobile-responsive page with working navigation and no placeholder text"],
+   tools:["WordPress / Carrd / Netlify","Google Docs"],
+   time:["45m Learn domains + UX","30m Tour builder","120m Write + build page","30m Test mobile + links","15m Save URL"],
+   deliver:"Live or Staging Conversion Landing Page + Annotated Copy Wireframe"},
+  {d:10,w:2,title:"SEO Content Writing — Articles 1 & 2",mod:"Module 2 — Content",
+   obj:"Write 2 deeply researched, people-first SEO articles (1,000–1,400 words each).",
+   tasks:["Pick 2 high-priority informational topics from the Day 6 calendar","Research top 5 ranking pages to find content gaps and unanswered questions","Write Article 1 (Beginner Guide) and Article 2 (Comparison or Problem-Solving)"],
+   tools:["Google Search","Google Docs","Hemingway Editor (free web)"],
+   time:["45m Learn helpful content rules","30m SERP gap analysis","120m Write both articles","30m Fact-check + edit","15m Log"],
+   deliver:"2 Publication-Ready Articles (1,000+ words each, zero unverified stats)"},
+  {d:11,w:2,title:"Product/Service Descriptions, Visual Content & Infographics",mod:"Module 2 — Content",
+   obj:"Write conversion copy for products/services and design a visual content pack in Canva.",
+   tasks:["Write 5 product or service descriptions (summary + bullet benefits + specs + FAQ snippet)","Design 1 vertical infographic summarizing a key concept from Article 1","Create 3 branded graphic templates (quote card, carousel cover, blog feature image)"],
+   tools:["Canva Free","Google Docs"],
+   time:["45m Learn visual hierarchy","30m Canva tutorial","120m Write + design all assets","30m Check contrast + mobile legibility","15m Save + document"],
+   deliver:"5 Product/Service Descriptions + 1 Infographic + 3 Canva Templates"},
+  {d:12,w:2,title:"Short-Form Video Scripts (Reels & YouTube Shorts) & Repurposing",mod:"Module 2 — Content",
+   obj:"Master the 3-second hook and build a '1 article → 6 assets' content repurposing system.",
+   tasks:["Repurpose Articles 1 & 2 into a 1-to-6 Repurposing Map (Reels, LinkedIn, Carousel, Email, X thread)","Write 4 production-ready short-form video scripts (30–45s, column format: Time | Visual | Audio)","Record 1 test draft video on smartphone — experience the pacing firsthand"],
+   tools:["Google Docs","Smartphone camera","CapCut Free / Instagram editor"],
+   time:["45m Study retention mechanics","30m Analyze 5 Indian Reels","120m Scripts + pilot video","30m Watch muted test","15m Log improvements"],
+   deliver:"Repurposing Matrix + 4 Video Scripts + 1 Edited Pilot Reel/Short"},
+  {d:13,w:2,title:"Articles 3–5, Ad Copywriting & Distribution System",mod:"Module 2 — Content",
+   obj:"Complete the 5-article library, write validated ad copy, and build a distribution checklist.",
+   tasks:["Write Articles 3, 4, and 5 (≥900 words each — buyer's guide + FAQ/how-to)","Draft 2 Ad Copy Packs: Google RSA (10 headlines ≤30 chars + 4 descriptions ≤90 chars) and Meta Ads (3 primary text angles + 3 headlines)","Create a 10-step Content Distribution Checklist used every time a new asset publishes"],
+   tools:["Google Docs","Google Sheets (=LEN() formula for character limits)"],
+   time:["45m Learn BOFU articles + ad limits","30m Review copy rules","120m Write all three articles + ad packs","30m Validate character limits","15m Week 2 review"],
+   deliver:"Articles 3–5 + Validated Ad Copy Pack + Distribution SOP"},
+  {d:14,w:2,rest:true,title:"Rest & Catch-Up Day (Week 2)",mod:"",obj:"Rest. Optional: polish any unfinished Article 1–5 edits before SEO Phase starts Day 15.",tasks:[],tools:[],time:[],deliver:""},
+  {d:15,w:3,title:"How Search Engines Work + Google Search Console & Bing Setup",mod:"Module 3 — SEO",
+   obj:"Understand the crawl-index-rank pipeline and verify the site in GSC and Bing Webmaster Tools.",
+   tasks:["Verify project domain in Google Search Console (DNS/HTML verification)","Verify in Bing Webmaster Tools (import directly from GSC)","Inspect 3 key URLs in GSC URL Inspection Tool and record baseline indexing status"],
+   tools:["Google Search Console","Bing Webmaster Tools","Chrome DevTools"],
+   time:["45m Learn crawl-index-rank","30m Verification walkthrough","120m Verify + inspect 3 URLs","30m Check rendered HTML","15m Record baseline"],
+   deliver:"Verified GSC & BWT Properties + URL Inspection & Index Baseline Report"},
+  {d:16,w:3,title:"Keyword Research, Search Intent & SERP Analysis (35+ Keywords)",mod:"Module 3 — SEO",
+   obj:"Research, classify, and prioritize 35–50 real keywords using free tools + live SERP checks.",
+   tasks:["Brainstorm 10 seed topics from Day 4 Buyer Personas","Expand using Google Keyword Planner, Autocomplete, People Also Ask, and Semrush Free","Build a Keyword Research Sheet (35+ keywords) with volume, difficulty, intent, SERP features, and priority score"],
+   tools:["Google Keyword Planner","Google Search (incognito, India)","Google Trends","Semrush Free"],
+   time:["45m Learn intent + metrics","30m Keyword Planner tutorial","120m Research + build sheet","30m Validate intent on SERPs","15m Shortlist top 10"],
+   deliver:"Keyword Research Spreadsheet (35+ Keywords) + Top-10 Quick-Win Shortlist"},
+  {d:17,w:3,title:"Keyword Mapping, Site Architecture & Cannibalisation Audit",mod:"Module 3 — SEO",
+   obj:"Map every keyword 1-to-1 to a URL, design flat site architecture, and fix cannibalisation.",
+   tasks:["Map all 35+ keywords to specific URLs (grouping synonyms onto the same page)","Use Google site: operator to spot pages competing for the same intent","Draw a Visual Site Architecture Map (Homepage → Category Hubs → Articles/Products)"],
+   tools:["Google Sheets","Google Search (site: operator)","Canva or draw.io (free)"],
+   time:["45m Learn clusters + architecture","30m Study Google SEO Starter Guide","120m Build mapping sheet + diagram","30m Check for duplicate intents","15m List 5 priority new pages"],
+   deliver:"Keyword-to-Page Mapping Sheet + Visual Site Architecture Diagram"},
+  {d:18,w:3,title:"On-Page SEO: Title Tags, Meta, Headings, Internal Links & Images",mod:"Module 3 — SEO",
+   obj:"Optimize 5+ pages with correct titles, meta descriptions, headings, images, and internal links.",
+   tasks:["Rewrite title tags (~50–60 chars), meta descriptions (~145–155 chars), and clean URL slugs for 5+ pages","Add ≥3 contextual internal links per page with descriptive anchor text (no 'click here')","Compress all images + add descriptive alt text; update 1 older page with fresh facts"],
+   tools:["CMS / WordPress","TinyPNG / Squoosh (free)","SERP snippet preview (free web)"],
+   time:["45m Learn title/meta/image rules","30m SERP audit of bad title tags","120m Optimize 5 pages","30m Verify no duplicate titles","15m Before/after scorecard"],
+   deliver:"On-Page SEO Implementation Log (Before/After for 5+ Pages) + Internal Link Map"},
+  {d:19,w:3,title:"Technical SEO Part 1: Screaming Frog, Sitemaps, Robots.txt & Redirects",mod:"Module 3 — SEO",
+   obj:"Crawl the site with Screaming Frog (free) and find/fix broken links, redirects, and sitemap issues.",
+   tasks:["Run a full site crawl using Screaming Frog SEO Spider Free (500 URLs)","Export and audit: 404 errors, redirect chains, missing canonicals, duplicate titles","Inspect /robots.txt and /sitemap.xml in browser; submit sitemap to GSC and Bing"],
+   tools:["Screaming Frog SEO Spider (Free)","Google Search Console","Bing Webmaster Tools"],
+   time:["45m Learn status codes + crawl basics","30m Screaming Frog walkthrough","120m Crawl + fix or ticket all issues","30m Re-verify fixed URLs","15m Document findings"],
+   deliver:"Screaming Frog Crawl Export + Technical Issue & Fix Log"},
+  {d:20,w:3,title:"Technical SEO Part 2: Core Web Vitals, PageSpeed & Schema Markup",mod:"Module 3 — SEO",
+   obj:"Diagnose Core Web Vitals issues and write validated JSON-LD Schema markup for the site.",
+   tasks:["Run PageSpeed Insights (Mobile + Desktop) on Homepage, Landing Page, and 1 Article","Check JavaScript rendering: compare Raw HTML vs. Rendered DOM in Chrome DevTools","Write and validate JSON-LD Schema (Organization or LocalBusiness + Article) in Rich Results Test"],
+   tools:["PageSpeed Insights","Google Rich Results Test","Schema.org Validator","Chrome DevTools"],
+   time:["45m Learn CWV + JSON-LD","30m PageSpeed + Rich Results walkthrough","120m Audit 3 URLs + write schema","30m Fix until 0 schema errors","15m Week 3 review"],
+   deliver:"CWV Diagnostic Report + Validated JSON-LD Schema (0 errors)"},
+  {d:21,w:3,rest:true,title:"Rest & Catch-Up Day (Week 3)",mod:"",obj:"Rest. Optional: review technical crawl exports before Off-Page SEO & GEO Week 4.",tasks:[],tools:[],time:[],deliver:""},
+  {d:22,w:4,title:"Off-Page SEO: Backlink Analysis, Digital PR & Ethical Link Earning",mod:"Module 3 — SEO",
+   obj:"Analyze competitor backlinks, design an ethical Digital PR campaign, and build an outreach list.",
+   tasks:["Connect site to Ahrefs Webmaster Tools (free for verified domains) and run a backlink check","Analyze backlinks of 2 competitors — classify how they earned them (podcasts, directories, press)","Build an Ethical Outreach Prospect List of 15 real Indian/niche publications + 2 pitch email templates"],
+   tools:["Ahrefs Webmaster Tools (Free)","Semrush Free Backlink Checker","Google Sheets"],
+   time:["45m Learn link quality + Google spam policy","30m AWT walkthrough","120m Competitor audit + build prospect list","30m Vet all 15 for editorial quality","15m Document strategy"],
+   deliver:"Competitor Backlink Gap Analysis + 15-Target Ethical Outreach Sheet + 2 Pitch Templates"},
+  {d:23,w:4,title:"Local SEO: Google Business Profile, Citations & Complete SEO Audit",mod:"Module 3 — SEO",
+   obj:"Optimize the Google Business Profile, audit local citations, and compile the full SEO Audit.",
+   tasks:["Audit/optimize Google Business Profile and Bing Places listing (categories, photos, services, UTM link)","Audit 10 Indian/niche local citations for NAP consistency","Consolidate Days 15–23 into a complete Website SEO Audit Report with P0/P1/P2 priority matrix"],
+   tools:["Google Business Profile","Bing Places","Screaming Frog + AWT exports","Google Docs"],
+   time:["45m Learn GBP + NAP factors","30m Inspect 3 local pack competitors","120m GBP audit + SEO Audit Report","30m Verify priority matrix","15m Submit for Week 4 review"],
+   deliver:"GBP & Citation Audit + Complete Website SEO Audit Report"},
+  {d:24,w:4,title:"GEO & AEO Foundations: How AI Search Actually Works",mod:"Module 4 — GEO/AEO",
+   obj:"Understand how ChatGPT, Perplexity, Copilot, and Google AI Overviews find and cite sources.",
+   tasks:["Read Google's official AI features docs and OpenAI bots documentation word-for-word","Test 10 queries (5 informational, 5 commercial) live across all 4 AI platforms","Record differences in citation count, link placement, and freshness across each platform"],
+   tools:["Google Search","ChatGPT Free","Perplexity Free","Microsoft Copilot Free"],
+   time:["45m Learn RAG + query fan-out","30m Study Google + Bing AI docs","120m Build comparison matrix + 10-query log","30m Tag with date/location/account state","15m Document patterns"],
+   deliver:"4-Platform AI Search Architecture Matrix + 10-Query Observational Log"},
+  {d:25,w:4,title:"Entity SEO, AI Crawler Governance & GEO Myth-Busting",mod:"Module 4 — GEO/AEO",
+   obj:"Wire up brand entity signals, configure AI crawler rules, and debunk unproven GEO shortcuts.",
+   tasks:["Audit robots.txt for Googlebot, Bingbot, OAI-SearchBot, PerplexityBot directives","Upgrade Organization/LocalBusiness JSON-LD Schema with sameAs links (LinkedIn, Instagram, YouTube, GBP)","Write a GEO Myth-Busting Brief: llms.txt reality, keyword stuffing, mass AI pages — vs. what official docs actually say"],
+   tools:["robots.txt tester","Rich Results Test","Google Docs"],
+   time:["45m Learn entity SEO + sameAs","30m Review Google Spam Policies","120m Audit robots.txt + upgrade schema + write brief","30m Validate JSON-LD (0 errors)","15m Log entity checklist"],
+   deliver:"AI Crawler robots.txt Policy + Enhanced Entity Schema + GEO Myth-Busting Brief"},
+  {d:26,w:4,title:"40-Prompt AI Citation Baseline Audit",mod:"Module 4 — GEO/AEO",
+   obj:"Run a controlled 40-prompt customer benchmark to measure baseline brand visibility in AI search.",
+   tasks:["Create a 40-question prompt bank from Day 4 VoC (15 informational, 15 commercial/comparison, 5 local/pricing, 5 branded)","Test all 40 prompts across Google AI, ChatGPT Search, Perplexity, and Copilot","Record for every test: Date, Platform, Query, Location, Brand Mention (Y/N), URL Cited, Competitor URLs"],
+   tools:["Google Search","ChatGPT Search","Perplexity","Copilot","Google Sheets CSV template"],
+   time:["45m Learn bias controls + methodology","30m Set up tracking sheet","120m Execute all 40 prompts","30m Compute brand mention % + citation % + top 5 competitor domains","15m Document baseline"],
+   deliver:"40-Prompt AI Citation Baseline Log (120+ observations) + Baseline Summary Metrics"},
+  {d:27,w:4,title:"Competitor Citation Analysis & Building Citation-Worthy Content",mod:"Module 4 — GEO/AEO",
+   obj:"Find why competitors get cited in AI search and build 2 pages that actually deserve citations.",
+   tasks:["Inspect 5 competitor pages most cited in Day 26 results — document their structure (tables, stats, author bio, BLUF answers)","Identify Top 5 information gaps on the project site (questions AI answered using competitors)","Write 1 Original Data/Comparison Hub Page and upgrade 1 Core Article with BLUF answer blocks, HTML tables, verified stats, and author attribution"],
+   tools:["CMS / WordPress","Google Docs","Rich Results Test"],
+   time:["45m Study citation-worthy formatting","30m Dissect 5 competitor pages","120m Write/upgrade 2 GEO content pages","30m Verify facts + product spec consistency","15m Log gap closures"],
+   deliver:"Competitor Citation Anatomy Audit + 2 Citation-Worthy GEO Content Pages"},
+  {d:28,w:4,rest:true,title:"Rest & Catch-Up Day (Week 4)",mod:"",obj:"Rest. Optional: review Day 26 baseline spreadsheet ahead of Day 29 publishing.",tasks:[],tools:[],time:[],deliver:""},
+  {d:29,w:4,title:"Publish GEO Assets, Submit for Indexing & Certification #1 (HubSpot Content)",mod:"Module 4 — GEO/AEO",
+   obj:"Publish and index GEO pages in GSC + Bing IndexNow, then pass HubSpot Content Marketing Cert.",
+   tasks:["Publish the 2 Day 27 GEO pages + all 5 articles if not yet live","Request indexing in Google Search Console and push via Bing Webmaster Tools / IndexNow","Sit and pass HubSpot Content Marketing Certification exam (save certificate PDF/URL)"],
+   tools:["CMS","Google Search Console","Bing Webmaster Tools","HubSpot Academy"],
+   time:["45m Review HubSpot exam domains","30m Entity consistency + mobile check","120m Publish pages + submit GSC/Bing + sit exam","30m Archive credential proof","15m Update Certification Tracker"],
+   deliver:"Live Indexed GEO Pages + HubSpot Content Marketing Certificate"},
+  {d:30,w:5,title:"Social Media Strategy, Indian Platform Landscape & Profile Optimization",mod:"Module 5 — Social Media",
+   obj:"Select the right 2–3 platforms for the Indian market and optimize business profiles for Social SEO.",
+   tasks:["Select 2 Primary + 1 Secondary platforms justified by Day 4 Buyer Personas","Optimize authorized business profiles: keyword bio, UTM-tagged link-in-bio, consistent handle, Highlights section","Adapt the Day 6 Calendar into a 30-Day Social Execution Calendar with hooks, formats, Social SEO keywords"],
+   tools:["Instagram / YouTube / LinkedIn / Facebook native apps","Canva Free","Google Sheets"],
+   time:["45m Learn platform selection + Social SEO","30m Audit 3 Indian brand profiles","120m Optimize profiles + finalize 30-day calendar","30m Verify UTM links in GA4 Realtime","15m Log baseline follower/reach numbers"],
+   deliver:"Optimized Social Profile(s) + 30-Day Social Execution Calendar + Baseline Snapshot"},
+  {d:31,w:5,title:"Instagram: Reels, Trial Reels, Carousels & Social SEO",mod:"Module 5 — Social Media",
+   obj:"Produce and publish Instagram content engineered for saves, shares, and non-follower reach.",
+   tasks:["Produce 2 Educational Carousels (7–8 slides, 4:5 portrait, clear hook + final CTA) in Canva","Produce 2 Short-Form Reels from Day 12 scripts","Publish 1 approved post/Reel (use Trial Reels if eligible) and schedule the next 3"],
+   tools:["Canva Free","Instagram App / Meta Business Suite","CapCut Free"],
+   time:["45m Study Reels distribution + Trial Reels","30m Review Meta Business Suite Insights","120m Design carousels + edit Reels + write captions + publish","30m Check safe-zone cropping on mobile","15m Log creative variations tested"],
+   deliver:"2 Carousels + 2 Reels + Published/Scheduled Instagram Batch + Creative Log"},
+  {d:32,w:5,title:"YouTube: Search & Discovery, Shorts & Retention Analytics",mod:"Module 5 — Social Media",
+   obj:"Optimize YouTube channel metadata and publish Shorts engineered for CTR and watch time.",
+   tasks:["Audit/optimize YouTube channel: keywords, banner, About description with UTM link, Playlists by Content Pillars","Repurpose Day 12/31 vertical videos into 2 YouTube Shorts with searchable titles, captions, pinned CTA","Design 2 high-contrast YouTube Thumbnails (1280×720) + 1 Long-Form Video Outline for a How-To keyword"],
+   tools:["YouTube Studio (Free)","Canva Free","YouTube Search Autocomplete"],
+   time:["45m Learn YouTube Search vs. Recommendation","30m Study YouTube Creators docs + analyze 3 competitor thumbnails","120m Optimize channel + publish 2 Shorts + design thumbnails","30m Test thumbnail legibility at mobile size","15m Log baseline impressions/CTR"],
+   deliver:"Optimized YouTube Channel + 2 Shorts + 2 Thumbnails + 1 Long-Form Outline"},
+  {d:33,w:5,title:"LinkedIn, Facebook, Pinterest & Community Management SOP",mod:"Module 5 — Social Media",
+   obj:"Write knowledge-depth LinkedIn content for the Interest Graph and build a community SOP.",
+   tasks:["Write 3 LinkedIn Posts (1 insight breakdown, 1 PDF Document Carousel 5–7 slides from Article 1/2, 1 lesson learned — no engagement bait)","Create 2 Pinterest Pins or 2 Facebook posts + 1 X Thread depending on audience","Draft a 15-Minute Daily Community Management & Social Listening SOP"],
+   tools:["LinkedIn","Facebook / Meta Business Suite","Pinterest / X","Canva Free"],
+   time:["45m Study LinkedIn Interest Graph + dwell time","30m Analyze 5 high-saving Indian B2B posts","120m Draft + publish/schedule 5 assets + SOP","30m Check no engagement bait or link spam in body","15m 15-min authentic community engagement session"],
+   deliver:"3 LinkedIn Posts (incl. PDF Carousel) + 2 Secondary-Platform Posts + Community SOP"},
+  {d:34,w:5,title:"UGC, Creator Partnerships (ASCI/CCPA Compliant) & Social Analytics",mod:"Module 5 — Social Media",
+   obj:"Design a compliant influencer brief and pull your first real social performance analysis.",
+   tasks:["Identify 10 vetted micro-creators (1K–50K followers India, check for genuine comments — no bot pods)","Write a Creator Brief & ASCI/CCPA Compliance Clause with exact disclosure wording","Pull 72h–1 week analytics from Days 31–33 posts; rank by Save Rate + Share Rate + Profile Visits"],
+   tools:["Instagram / YouTube / LinkedIn Insights","Google Sheets","Google Alerts (free)"],
+   time:["45m Learn UGC + ASCI disclosure rules","30m Set up Google Alerts for brand + 2 competitors","120m Vet 10 creators + draft brief + analyze early metrics","30m Audit creator list for fake engagement","15m Week 5 consolidation"],
+   deliver:"10-Creator Vetted Shortlist + Compliant UGC Brief + Early Social Analytics & Improvement Plan"},
+  {d:35,w:5,rest:true,title:"Rest & Catch-Up Day (Week 5)",mod:"",obj:"Rest. Optional: engage with genuine comments on live posts; prep for Email & CRM week.",tasks:[],tools:[],time:[],deliver:""},
+  {d:36,w:6,title:"Permission Email Marketing, Lead Magnet & DPDP Consent Setup",mod:"Module 6 — Email & CRM",
+   obj:"Design a valuable lead magnet, set up Brevo or HubSpot Free, and enforce DPDP consent.",
+   tasks:["Create a 1–3 page PDF Lead Magnet (checklist, buyer guide, or calculator solving a Day 4 persona pain point) in Canva","Set up Brevo (recommended) or HubSpot Free account with sender profile and compliant unsubscribe footer","Draft DPDP-compliant consent micro-copy and privacy notice snippet for all lead forms"],
+   tools:["Brevo (Free)","HubSpot Free (alternative)","Canva Free / Google Docs"],
+   time:["45m Learn permission marketing + DPDP rules + ESP tiers","30m Brevo/HubSpot dashboard walkthrough","120m Build lead magnet + configure ESP account","30m Test PDF on mobile + verify no pre-checked consent boxes","15m Document ESP choice"],
+   deliver:"Designed PDF Lead Magnet + Configured Brevo/HubSpot Account + DPDP Consent Copy"},
+  {d:37,w:6,title:"Opt-In Landing Page, Signup Form & Mobile-First UX",mod:"Module 6 + Module 8",
+   obj:"Build and publish a dedicated opt-in page with an embedded signup form engineered for conversion.",
+   tasks:["Build a Dedicated Opt-In Landing Page: benefit headline, 3-bullet lead magnet preview, embedded form (Name + Email + unchecked consent), trust note","Create a /thank-you Confirmation Page with instant lead magnet delivery + soft secondary CTA","Audit mobile UX, tap targets, contrast, and run end-to-end form submission test from your own email"],
+   tools:["Website CMS / Brevo Forms","Chrome DevTools Lighthouse"],
+   time:["45m Learn CRO + WCAG accessibility","30m Lighthouse audit + Brevo form embed tutorial","120m Build opt-in page + /thank-you page","30m Mobile + desktop submission test","15m Document proof + quiz"],
+   deliver:"Live Opt-In Funnel (Landing Page → Form → /thank-you Page + Lead Magnet Delivery)"},
+  {d:38,w:6,title:"Email Copywriting, Subject Lines & 3-Part Welcome Automation",mod:"Module 6 — Email",
+   obj:"Write a 3-email welcome sequence and activate an automated drip in Brevo or HubSpot Free.",
+   tasks:["Define 3 Audience Segments (by lead magnet topic, persona, or engagement: clicked vs. unopened)","Write a 3-Email Welcome Sequence (Email 1: instant; Email 2: +2 days; Email 3: +5 days) with 2 subject line variants each","Build and activate the automated workflow in Brevo Automation; send test previews to your own Gmail (desktop + mobile)"],
+   tools:["Brevo Automation / HubSpot","Gmail (Desktop + Mobile)","Google Docs"],
+   time:["45m Learn email copy + preview text + segmentation","30m Walk through Brevo workflow builder","120m Write 3 emails (6 subject lines) + build workflow + send tests","30m Check rendering, unsubscribe link, broken links","15m Document workflow diagram"],
+   deliver:"3-Part Welcome Email Sequence + Active Automation Workflow + Inbox Test Screenshots"},
+  {d:39,w:6,title:"Newsletter Production, Drip Campaigns & Email Deliverability",mod:"Module 6 — Email",
+   obj:"Send Newsletter Issue #1 and verify SPF, DKIM, DMARC authentication on the sending domain.",
+   tasks:["Run MXToolbox (free) on the project domain to check SPF, DKIM, DMARC — write a plain-English DNS fix guide if anything is missing","Write and design Newsletter Issue #1 (1 actionable insight + 1 article/video spotlight + 1 micro-CTA)","Test spam score via Mail-Tester (free) or ESP previewer; fix warnings before sending"],
+   tools:["MXToolbox (Free)","Mail-Tester (Free)","Brevo / HubSpot"],
+   time:["45m Learn SPF/DKIM/DMARC + bounce types","30m Run MXToolbox on 2 live domains","120m DNS audit + write Newsletter #1 + run Mail-Tester","30m Fix any deliverability warnings","15m Document scorecard"],
+   deliver:"Domain Deliverability Audit + Newsletter Issue #1 + Mail-Tester Score (target ≥8.5/10)"},
+  {d:40,w:6,title:"CRM Pipeline, Lead Management & Certification #2 (HubSpot Email/Inbound)",mod:"Module 6 — CRM",
+   obj:"Build a 5-stage CRM pipeline in HubSpot Free or Brevo CRM and earn a HubSpot certification.",
+   tasks:["Set up a 5-Stage CRM Pipeline: New Lead → Qualified → Proposal/Demo → Won/Customer → Nurture","Create 3 internal test lead records to verify pipeline movement, task reminders, and source tagging","Sit and pass HubSpot Email Marketing Certification or HubSpot Inbound Marketing Certification"],
+   tools:["HubSpot CRM (Free)","Brevo CRM (Free)","HubSpot Academy"],
+   time:["45m Learn CRM lifecycle + lead scoring","30m HubSpot pipeline setup + exam review","120m Build 5-stage pipeline + sit certification exam","30m Verify source attribution + save certificate proof","15m Week 6 self-review"],
+   deliver:"Configured 5-Stage CRM Pipeline + HubSpot Email or Inbound Certificate"},
+  {d:41,w:6,title:"CRO, Heatmaps (Microsoft Clarity), A/B Testing & E-Commerce Basics",mod:"Module 8 — CRO",
+   obj:"Install Clarity, audit the landing page for friction, and design 3 statistically sound A/B tests.",
+   tasks:["Install Microsoft Clarity (100% free, unlimited heatmaps/recordings) on the project site","Conduct a 20-Point Landing Page & Funnel CRO Audit covering friction, above-the-fold, mobile thumb zone, social proof, and form/checkout steps","Draft 3 Prioritized A/B Test Hypotheses with required sample size estimates (Evan Miller's free calculator)"],
+   tools:["Microsoft Clarity (Free)","Chrome DevTools","Evan Miller A/B Sample Size Calculator (free web)"],
+   time:["45m Learn CRO frameworks + heatmap reading + A/B sample size math","30m Explore Clarity demo dashboard","120m Install Clarity + 20-point audit + 3 A/B hypothesis cards","30m Calculate realistic test duration for current traffic","15m Document CRO roadmap"],
+   deliver:"20-Point CRO Audit + 3 A/B Test Hypothesis Cards + Clarity Setup Proof"},
+  {d:42,w:6,rest:true,title:"Rest & Catch-Up Day (Week 6)",mod:"",obj:"Rest. Optional: review Email/CRM metrics and Clarity recordings before Paid Ads Week 7.",tasks:[],tools:[],time:[],deliver:""},
+  {d:43,w:7,title:"Paid Advertising Foundations & Performance Marketing Math",mod:"Module 7 — Paid Ads",
+   obj:"Master CPM, CPC, CTR, CVR, CPA, and ROAS formulas — and know when NOT to run paid ads.",
+   tasks:["Build a Paid Media Break-Even Calculator in Google Sheets using the project's real product price and gross margin","Define when the project should NOT run paid ads yet (unproven landing page, zero conversion tracking)","Map a Full-Funnel Paid Architecture (Prospecting vs. Retargeting) — no spend, planning only"],
+   tools:["Google Sheets","Google Docs"],
+   time:["45m Study CPM/CPC/CTR/CVR/CPA/ROAS math","30m Work through 3 Indian ad-funnel scenarios","120m Build Break-Even Calculator + Paid Funnel Blueprint","30m Verify formulas across 3 scenarios (pessimistic/base/optimistic)","15m Paid metrics quiz — 100% required"],
+   deliver:"Paid Media Break-Even & ROAS Calculator + Full-Funnel Paid Blueprint"},
+  {d:44,w:7,title:"Google Ads Architecture: Search, Match Types, RSAs & Extensions",mod:"Module 7 — Paid Ads",
+   obj:"Build a complete Google Search Ads campaign in DRAFT mode — zero live spend.",
+   tasks:["Structure 1 Search Campaign with 2–3 Ad Groups (10–15 keywords each, Exact + Phrase match) + 25-keyword Negative Keyword List","Write 2 complete Responsive Search Ads per Ad Group (15 headlines ≤30 chars, 4 descriptions ≤90 chars) + 4 Sitelinks + 4 Callouts","Build inside Google Ads Draft/Paused mode only — ZERO billing or live launch"],
+   tools:["Google Keyword Planner","Google Ads (Draft/Paused mode only)","Google Sheets"],
+   time:["45m Learn Ads hierarchy + match types + Quality Score","30m Complete 2 Skillshop Search lessons","120m Build Ad Groups + RSAs + Extensions + YouTube/Display retargeting outline","30m Verify PAUSED/DRAFT status (zero spend risk)","15m Log + quiz"],
+   deliver:"Google Search Ads Campaign Build Sheet + YouTube/Display Retargeting Spec (Draft Only)"},
+  {d:45,w:7,title:"Meta Ads Manager, Audiences, Creatives & ASCI/Meta Policy Compliance",mod:"Module 7 — Paid Ads",
+   obj:"Design a 2-layer Meta Ads funnel blueprint with 3 creative variations — no live spend.",
+   tasks:["Design a 2-Layer Meta Ads Funnel Blueprint: Campaign 1 (TOFU Prospecting: Broad/Advantage+ vs. Interest) + Campaign 2 (BOFU Retargeting: website visitors, Reel viewers, IG engagers)","Produce 3 Ad Creative Variations in Canva Free (Static Pain-Point, Social Proof/Comparison, Reel Video concept) in Feed (4:5) and Stories/Reels (9:16)","Run a Meta Policy Compliance Check on all headlines, primary text, and visuals"],
+   tools:["Meta Ads Manager (Draft)","Meta Ad Library (research Indian competitor ads)","Canva Free"],
+   time:["45m Learn Meta campaign structure + Custom Audiences + Meta Ad Policies","30m Research 5 Indian competitors in Meta Ad Library","120m Draft Meta funnel + design 3 creatives + write copy","30m Policy compliance audit","15m Document insights + quiz"],
+   deliver:"Meta Ads Campaign Blueprint + 3 Ad Creative Mockups + Meta Ad Library Swipe Analysis"},
+  {d:46,w:7,title:"Conversion Tracking: Google Tag Manager, GA4 Events & Meta Pixel/CAPI",mod:"Module 7 + 9",
+   obj:"Set up clean conversion tracking in GTM with GA4 events and document Meta CAPI architecture.",
+   tasks:["Create a 5-Event Measurement Plan (Form Submit, Lead Magnet Download, WhatsApp/Call Click, Scroll 75%, Checkout)","Set up a GTM container with GA4 Config Tag + 2 Triggers and verify firing in GTM Preview / Tag Assistant","Document a Meta Pixel + CAPI Architecture Diagram showing browser-to-server event deduplication"],
+   tools:["Google Tag Manager (Free)","Google Tag Assistant","GA4 DebugView","diagrams.net or Canva"],
+   time:["45m Learn GTM Tags/Triggers/Variables + GA4 Key Events + CAPI deduplication","30m Watch GTM Preview + GA4 DebugView walkthrough","120m Write Measurement Plan + configure GTM + diagram Meta CAPI flow","30m Confirm zero duplicate firing in Tag Assistant","15m Save debug screenshots + quiz"],
+   deliver:"5-Event Measurement Plan + Working GTM Container/Preview Proof + Meta Pixel/CAPI Diagram"},
+  {d:47,w:7,title:"Paid Budget Simulation, Optimization Lab & Certification #3 (Google Ads Search)",mod:"Module 7 — Paid Ads",
+   obj:"Simulate a 30-day paid campaign optimization and pass the Google Ads Search Certification.",
+   tasks:["Run a Simulated Paid Optimization Lab (₹15,000 mock budget, 4-week INR dataset) — identify 2 bleeding ad groups, pause low-intent queries, reallocate to highest-ROAS segments","Justify all optimization decisions quantitatively (clearly labelled SIMULATION EXERCISE)","Complete review and sit the Google Ads Search Certification on Skillshop (~75 min, 80% pass, free, 1-year validity)"],
+   tools:["Google Sheets","Google Skillshop"],
+   time:["45m Learn smart bidding + diagnostic trees","30m Run 4-week optimization simulation calculations","120m Diagnostic Memo + sit Google Ads Search Certification exam","30m Review any missed Skillshop topics","15m Update Certification Tracker"],
+   deliver:"Paid Simulation Optimization Memo (clearly marked simulated) + Google Ads Search Certificate"},
+  {d:48,w:7,title:"GA4 Foundations, UTM Governance & Acquisition Baseline Report",mod:"Module 9 — Analytics",
+   obj:"Build a Master UTM Tracker, link GSC to GA4, and write an Acquisition Baseline Report.",
+   tasks:["Build a Master UTM Governance Sheet (standardized lowercase naming for social, email, GBP, QR/offline)","Link Google Search Console to GA4 and inspect Traffic Acquisition, Pages & Screens, and Search Console Queries reports","Write an Acquisition & Engagement Baseline Memo (top channels, highest-engagement pages, high-bounce pages)"],
+   tools:["Google Analytics 4","Google Search Console","Google Sheets","Google Campaign URL Builder"],
+   time:["45m Learn GA4 event model + engagement metrics + UTM rules","30m Explore GA4 Google Merchandise Store Demo Account","120m Build UTM Tracker + generate 15 live links + link GSC-GA4 + audit data","30m Test 2 UTM links in GA4 Realtime","15m Document Day 48 insights + quiz"],
+   deliver:"Master UTM Governance Sheet + GA4 Acquisition & Engagement Baseline Report"},
+  {d:49,w:7,rest:true,title:"Rest & Catch-Up Day (Week 7)",mod:"",obj:"Rest. Optional: explore GA4 Demo Account Exploration reports ahead of Day 50 GA4 Certification.",tasks:[],tools:[],time:[],deliver:""},
+  {d:50,w:8,title:"Advanced GA4: Funnel Explorations, Cohorts & Certification #4 (Google Analytics)",mod:"Module 9 — Analytics",
+   obj:"Build custom GA4 Funnel and Cohort Explorations then pass the Google Analytics Certification.",
+   tasks:["Build a Funnel Exploration in GA4 (Landing Page View → CTA → Lead/Purchase) recording exact step-by-step drop-off %","Build an Organic Landing Page Performance table (sessions, engaged sessions, engagement rate, conversions per URL)","Sit and pass the Google Analytics Certification on Google Skillshop (free, 80% pass, 1-year validity)"],
+   tools:["Google Analytics 4","Google Skillshop"],
+   time:["45m Study GA4 Explorations + cohort retention","30m Pre-exam Skillshop GA4 quick review","120m Build 2 Explorations + cohort analysis + sit certification exam","30m Export/screenshot Exploration charts + archive credential","15m Log + update Certification Tracker"],
+   deliver:"2 GA4 Exploration Reports (Funnel + Organic Landing Pages) + Google Analytics Certificate"},
+  {d:51,w:8,title:"Looker Studio Dashboard, Sheets Analytics & Executive Report",mod:"Module 9 — Analytics",
+   obj:"Build a live multi-source Looker Studio dashboard and write an agency-grade executive report.",
+   tasks:["Build a Live Looker Studio Dashboard connected to GA4 + GSC: Users, Sessions, Key Events, Top Landing Pages, Top GSC Queries","Export raw GSC + Social/Email metrics into a Google Sheets Weekly Pivot Workbook with WoW/MoM delta formulas","Write a 1-Page Executive Summary strictly structured as: What Happened → Why → Recommended Next Experiment"],
+   tools:["Looker Studio (Free)","Google Sheets","GA4","GSC"],
+   time:["45m Learn dashboard UX principles + diagnostic storytelling","30m Connect GA4 & GSC in Looker Studio + configure date controls","120m Build 2-page dashboard + Sheets workbook + executive memo","30m Verify every metric reconciles with raw GA4/GSC numbers","15m Share dashboard link + Day 51 assessment"],
+   deliver:"Interactive Looker Studio Dashboard + Google Sheets Pivot Workbook + Executive Performance Memo"},
+  {d:52,w:8,title:"Prompt Engineering, AI Research & Marketing Prompt Library",mod:"Module 10 — AI Tools",
+   obj:"Build a reusable 8-prompt marketing library using free AI tools with strict hallucination guardrails.",
+   tasks:["Upload strategy docs, VoC quotes, and competitor PDFs into Google NotebookLM for grounded AI queries with source citations","Build an 8-Prompt Marketing Library covering: Persona Objection Mining, Keyword Clustering, Headline Variations, BLUF GEO Outline, Ad Copy Matrix, Analytics Anomaly Diagnosis","Compare outputs across 2 free-tier models (Gemini vs. ChatGPT or Claude) on the same task — document where human editing beat AI"],
+   tools:["Google NotebookLM (Free)","Gemini Free","ChatGPT Free","Claude Free","Perplexity Free"],
+   time:["45m Learn structured prompting + NotebookLM grounding + AI privacy rules","30m Create NotebookLM workspace + test grounded Q&A","120m Build + test 8-prompt library across 2 models","30m Audit all AI outputs for hallucinations, clichés, and PII leakage","15m Document where human work beat AI + quiz"],
+   deliver:"NotebookLM Workspace + 8-Prompt Reusable Agency Library + Model Comparison Notes"},
+  {d:53,w:8,title:"AI Content Repurposing, Fact-Checking SOP & ASCI/Copyright Compliance",mod:"Module 10 — AI Tools",
+   obj:"Run an AI-assisted repurposing sprint with a rigorous human fact-checking gate on every output.",
+   tasks:["Take 1 human-written flagship article and use AI to draft: 1 LinkedIn post, 1 Instagram Carousel script, 1 Short-form video script, 1 Newsletter summary","Apply a 7-Point Human Fact-Checking & ASCI Compliance Gate (verify every stat, rewrite in brand voice, inject real Indian example, verify image rights)","Create 2 supporting visual assets in Canva Free/Gemini — check whether ASCI synthetic content labelling applies"],
+   tools:["Gemini / Claude / ChatGPT Free","Canva Free","Google Docs"],
+   time:["45m Learn HITL fact-checking + Indian copyright limits on pure AI output + ASCI SGC rules","30m Review 3 real AI hallucination case studies in marketing","120m 1-to-4 AI repurposing sprint + visuals + full human rewrite","30m Compare raw AI draft vs. human-edited final side-by-side","15m Finalize Agency Fact-Checking SOP + quiz"],
+   deliver:"Raw-vs-Final Repurposed Asset Pack + 7-Point Human Fact-Checking & ASCI SOP"},
+  {d:54,w:8,title:"No-Code Marketing Automation: Make, Zapier & n8n",mod:"Module 10 — AI Tools",
+   obj:"Build and test a real multi-step no-code automation connecting lead capture to tracking and alerts.",
+   tasks:["Choose Make Free (recommended), n8n (self-hosted), or Zapier Free (2-step)","Build 1 Working Automated Workflow: Trigger (New Form Submission or RSS Post) → Log to Master Google Sheet → Send structured notification email/Slack alert","Test with 3 dummy runs including 1 intentional error/missing-field test to verify error handling"],
+   tools:["Make (Free)","Zapier Free (alternative)","n8n Community (alternative)","Google Sheets","Brevo / Webhook"],
+   time:["45m Learn triggers + webhooks + free-tier trade-offs","30m Make/n8n quickstart tutorial","120m Design + build + debug the workflow end-to-end","30m Run 3 live test payloads + verify no PII leaks in logs","15m Export workflow diagram + quiz"],
+   deliver:"Working No-Code Automation Workflow + Execution Log Screenshots + Architecture Diagram"},
+  {d:55,w:8,title:"AI Agents in Marketing & Post-Publishing GEO Citation Re-Audit",mod:"Module 10 + Module 4",
+   obj:"Re-run the Day 26 AI benchmark to honestly measure what changed after 4 weeks of optimization.",
+   tasks:["Map 1 Human-Supervised Agentic Marketing Workflow (e.g. Weekly Competitor Monitor → Draft Summary → Human Review Gate) with failure modes and cost controls","Re-run the exact 40-Prompt AI Benchmark from Day 26 across Google AI, ChatGPT, Perplexity, and Copilot using identical methodology","Compare Day 26 Baseline vs. Day 55 Post-Optimization: brand mentions, cited URLs, GSC AI-feature impressions — honestly, without exaggerating gains"],
+   tools:["Google Search","ChatGPT Search","Perplexity","Copilot","GSC","Bing Webmaster Tools","CSV comparison sheet"],
+   time:["45m Learn agentic workflow patterns + human-in-the-loop safety gates + GEO evaluation rigor","30m Pull GSC + Bing indexing updates for Day 27–29 GEO pages","120m Re-run 40-prompt benchmark + build Day 26 vs. Day 55 comparison table","30m Verify every citation change with screenshots/URLs","15m Finalize Week 8 review + AI Visibility Report"],
+   deliver:"Agentic Workflow Blueprint + Day 26 vs. Day 55 AI Search Visibility Report"},
+  {d:56,w:8,rest:true,title:"Rest & Catch-Up Day (Week 8)",mod:"",obj:"Rest. Optional: gather all certificate PDFs and live screenshots before Capstone Week starts.",tasks:[],tools:[],time:[],deliver:""},
+  {d:57,w:8,title:"30-Day Performance Synthesis: Real vs. Simulated Metrics Audit",mod:"Capstone Phase",
+   obj:"Compile every measured result — strictly separating live published results from simulated work.",
+   tasks:["Pull final Day 1–57 metrics from GSC, GA4, Bing, Social Insights, Brevo/HubSpot, and Clarity","Build a Master Evidence Ledger categorizing every initiative: Published & Measured / Published / Too Early / Drafted (Simulated)","Document 2 Experiments That Worked and 2 That Underperformed — with real data explaining why"],
+   tools:["GA4","GSC","Looker Studio","Social/ESP dashboards","Google Sheets"],
+   time:["45m Review Capstone 16-deliverable checklist + agency honesty standards","30m Export final CSV snapshots from all channels","120m Build Master Evidence Ledger + Won/Lost Experiment Post-Mortems","30m Cross-audit every metric against raw screenshots/exports","15m Day 57 completeness check"],
+   deliver:"Master Evidence & Results Ledger + Experiment Post-Mortem Memo"},
+  {d:58,w:8,title:"Next-90-Days Strategic Roadmap, Resume Bullets & Portfolio Case Study",mod:"Capstone Phase",
+   obj:"Write an actionable 90-day growth roadmap and craft an honest case study for resume and LinkedIn.",
+   tasks:["Draft the Next-90-Days Business Growth Roadmap (Month 1: double winning formats + CRO fixes; Month 2: scale SEO clusters + UGC; Month 3: conditional paid retargeting)","Write a 1,200-word Portfolio Case Study: Problem → Research → Strategy → Execution → Honest Results → Lessons Learned","Draft 5 Resume Bullet Points + 1 LinkedIn Featured Post summarizing the project accurately"],
+   tools:["Google Docs","LinkedIn (draft)"],
+   time:["45m Study agency 90-day roadmapping + STAR/CAR portfolio storytelling","30m Review 2 strong junior marketer case studies","120m Write 90-Day Roadmap + Case Study + 5 Resume Bullets + LinkedIn post","30m Audit every bullet (zero exaggerated claims or confidential leaks)","15m Save + prep Day 59 slide structure"],
+   deliver:"Next-90-Days Growth Roadmap + Portfolio Case Study + Resume/LinkedIn Copy"},
+  {d:59,w:8,title:"Final Portfolio Assembly, 16-Deliverable QA & Capstone Slide Deck",mod:"Capstone Phase",
+   obj:"Quality-check all 16 capstone deliverables and build a crisp 14-slide executive presentation.",
+   tasks:["Audit all 16 Capstone Deliverables: strategy, research, SEO audit, keyword sheet, GEO report, content calendar, 5+ articles, social report, email flow, landing page, Looker dashboard, performance analysis, 90-day plan, certificates, portfolio, slide deck","Build a 14-Slide Capstone Presentation (Business Context → Audit → Strategy → Execution Proof → Results → 90-Day Plan) — clearly label Published vs. Simulated","Run a 20-minute timed solo rehearsal presenting results as if to a skeptical business owner"],
+   tools:["Canva Free / Google Slides","Google Drive","Loom (optional 5-min test recording)"],
+   time:["45m Tick off all 16 deliverables + verify certificate URLs","30m Outline 14-slide executive narrative","120m Build 14-slide deck with charts, screenshots, Looker embeds","30m 20-minute timed rehearsal + tighten slides >90 seconds","15m Prep Q&A defense notes"],
+   deliver:"Indexed Portfolio Folder (All 16 Deliverables) + 14-Slide Presentation Deck"},
+  {d:60,w:8,title:"Final Agency Exit Presentation, Practical Assessment & Graduation Sign-Off",mod:"Capstone Phase",
+   obj:"Present the full 60-day project, defend every decision with data, and graduate with a signed scorecard.",
+   tasks:["Deliver the 20-Minute Capstone Presentation + 15-Minute Live Q&A Defense (or recorded walkthrough)","Complete the Final 30-Question Comprehensive Practical Diagnostic (Strategy, SEO, GEO, Social, Email, Paid Math, Analytics, Compliance, AI Safety)","Conduct final 60-Day Scorecard Review and publish the approved Case Study to LinkedIn/Portfolio"],
+   tools:["Google Slides / Canva","Looker Studio","Part G Scorecard"],
+   time:["45m Final link check + delivery warm-up","30m 30-question Comprehensive Diagnostic","120m Capstone Presentation + Q&A + live Looker/GSC/Brevo walkthrough","30m Mentor Scorecard debrief","15m Archive signed Graduation Sign-Off + certificates + final portfolio link"],
+   deliver:"Completed Capstone Defense + Final Weighted Scorecard + Published Portfolio Case Study"},
+];
+
+const WEEK_COLORS = ['','#fc5c7d','#fcb75c','#5cf0cc','#7c5cfc','#5ca8fc','#4ade80','#f472b6','#fb923c'];
+const WEEK_LABELS = ['','Week 1 — Fundamentals & Content Strategy','Week 2 — Content Creation','Week 3 — SEO Foundations','Week 4 — Advanced SEO + AI Search (GEO)','Week 5 — Social Media Marketing','Week 6 — Email, CRM & CRO','Week 7 — Paid Ads & Analytics','Week 8 — AI Tools, Automation & Capstone'];
+
+function render(filterWeek) {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  let curWeek = 0;
+
+  DAYS.forEach(day => {
+    if (filterWeek !== 'all' && day.w !== parseInt(filterWeek)) return;
+
+    if (day.w !== curWeek) {
+      curWeek = day.w;
+      const wl = document.createElement('div');
+      wl.className = 'week-label';
+      wl.style.background = WEEK_COLORS[day.w]+'22';
+      wl.style.color = (day.w===3||day.w===6) ? '#000' : WEEK_COLORS[day.w];
+      wl.style.border = '1px solid '+WEEK_COLORS[day.w]+'44';
+      wl.textContent = WEEK_LABELS[day.w];
+      main.appendChild(wl);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'day-card' + (day.rest ? ' rest-card' : '');
+
+    const hdr = document.createElement('div');
+    hdr.className = 'day-header';
+    hdr.innerHTML = `
+      <div class="day-num" style="background:${WEEK_COLORS[day.w]}22;color:${WEEK_COLORS[day.w]};border:1px solid ${WEEK_COLORS[day.w]}44">
+        Day ${day.d}
+      </div>
+      <div style="flex:1">
+        <div class="day-title">${day.title}</div>
+        ${day.mod ? `<div class="day-module">${day.mod}</div>` : ''}
+      </div>
+      ${day.rest ? '<span class="rest-label">🛌 Rest Day</span>' : '<span class="day-toggle">▾</span>'}
+    `;
+    card.appendChild(hdr);
+
+    if (!day.rest) {
+      const body = document.createElement('div');
+      body.className = 'day-body';
+      body.innerHTML = `
+        <div class="section-label">What to Learn</div>
+        <div class="objective">${day.obj}</div>
+        <div class="section-label">Practical Tasks</div>
+        <ul class="task-list">${day.tasks.map(t=>`<li>${t}</li>`).join('')}</ul>
+        <div class="section-label">Tools to Use</div>
+        <div class="tools-row">${day.tools.map(t=>`<span class="tool-tag">${t}</span>`).join('')}</div>
+        <div class="section-label">Time Allocation (4 hrs total)</div>
+        <div class="time-row">${day.time.map(t=>`<span class="time-chip">${t}</span>`).join('')}</div>
+        <div class="section-label">What to Submit</div>
+        <div class="deliver-box"><p><strong>Deliverable: </strong>${day.deliver}</p></div>
+      `;
+      card.appendChild(body);
+      hdr.addEventListener('click', () => card.classList.toggle('open'));
+    }
+
+    main.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.week);
+  });
+});
+
+render('all');
+</script>
+</body>
+</html>
